@@ -6,17 +6,18 @@ Books API adalah RESTful API sederhana untuk manajemen data buku menggunakan Go 
 - CRUD Buku (Create, Read, Update, Delete)
 - Struktur folder clean architecture
 - Migrasi database dengan golang-migrate
+- Dokumentasi Swagger/OpenAPI
 
-## Instalasi
+## Instalasi & Menjalankan
 
-1. Clone repository ini.
-2. Copy `.env` dan sesuaikan konfigurasi database.
-3. Jalankan migrasi database:
-   ```
+1. **Clone repository ini.**
+2. **Copy dan edit file `.env`** sesuai konfigurasi database PostgreSQL Anda.
+3. **Jalankan migrasi database:**
+   ```sh
    migrate -path ./migrations -database "postgres://<user>:<password>@localhost:5432/<dbname>?sslmode=disable" up
    ```
-4. Jalankan aplikasi:
-   ```
+4. **Jalankan aplikasi:**
+   ```sh
    go run main.go
    ```
 
@@ -30,7 +31,7 @@ Books API adalah RESTful API sederhana untuk manajemen data buku menggunakan Go 
 | PUT    | /books/{id}      | Update buku         |
 | DELETE | /books/{id}      | Hapus buku          |
 
-## Format JSON Buku
+## Contoh JSON Buku
 
 ```json
 {
@@ -42,6 +43,9 @@ Books API adalah RESTful API sederhana untuk manajemen data buku menggunakan Go 
 }
 ```
 
-## Swagger
+## Dokumentasi Swagger
 
-Lihat dokumentasi Swagger di file [swagger.yaml](./swagger.yaml).
+Lihat dokumentasi lengkap di file [swagger.yaml](./docs/swagger.yaml).  
+Swagger dapat divisualisasikan menggunakan [Swagger Editor Online](https://editor.swagger.io/).
+
+---
